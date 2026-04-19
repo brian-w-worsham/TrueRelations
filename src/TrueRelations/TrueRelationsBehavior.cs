@@ -58,6 +58,9 @@ namespace TrueRelations
         /// </summary>
         internal void OnMapEventEnded(MapEvent mapEvent)
         {
+            if (mapEvent == null)
+                return;
+
             if (!mapEvent.IsPlayerMapEvent)
                 return;
             if (!mapEvent.HasWinner)
@@ -67,6 +70,8 @@ namespace TrueRelations
 
             BattleSideEnum enemySideEnum = GetEnemySide(mapEvent.PlayerSide);
             MapEventSide enemySide = mapEvent.GetMapEventSide(enemySideEnum);
+            if (enemySide == null)
+                return;
 
             if (HasBanditParty(enemySide))
             {
@@ -118,9 +123,14 @@ namespace TrueRelations
         /// </summary>
         internal static void ApplyBattleLordRelations(MapEvent mapEvent)
         {
+            if (mapEvent == null)
+                return;
+
             MapEventSide allySide = mapEvent.GetMapEventSide(mapEvent.PlayerSide);
             BattleSideEnum enemySideEnum = GetEnemySide(mapEvent.PlayerSide);
             MapEventSide enemySide = mapEvent.GetMapEventSide(enemySideEnum);
+            if (allySide == null || enemySide == null)
+                return;
 
             // Allied lords gain relation
             foreach (var partyInfo in allySide.Parties)
@@ -175,6 +185,11 @@ namespace TrueRelations
         /// </summary>
         internal static bool HasBanditParty(MapEventSide side)
         {
+            if (side == null)
+            {
+                return false;
+            }
+
             foreach (var party in side.Parties)
             {
                 if (party.Party?.MapFaction?.IsBanditFaction == true)
